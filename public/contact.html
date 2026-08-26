@@ -253,6 +253,7 @@
 
         const fd = new FormData(this);
         const to = 'support@genbaboxx.co.jp';
+        const cc = 'kuroda@genbaboxx.co.jp,hanehama@genbaboxx.co.jp';
         const subject = `[お問い合わせ] ${fd.get('topic') || ''} - ${fd.get('company') || ''} ${fd.get('name') || ''}`;
 
         // 1) Try serverless email (FormSubmit). First-time only,要ワンクリック認証。
@@ -260,6 +261,7 @@
           const payload = {
             _subject: subject,
             _replyto: fd.get('email') || '',
+            _cc: cc,
             company: fd.get('company') || '',
             name: fd.get('name') || '',
             email: fd.get('email') || '',
@@ -300,7 +302,7 @@
           ].join(' ');
           // Show thanks modal before opening mail app (we cannot detect completion)
           openThanksModal();
-          window.location.href = `mailto:${to}?subject=${encode(subject)}&body=${encode(body)}`;
+          window.location.href = `mailto:${to}?cc=${encode(cc)}&subject=${encode(subject)}&body=${encode(body)}`;
         } finally {
           submitBtn.disabled = false;
           submitBtn.classList.remove('opacity-70','cursor-not-allowed');

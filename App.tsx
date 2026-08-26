@@ -382,7 +382,7 @@ const App: React.FC = () => {
                 </div>
                 <div className="flex gap-6 text-xs text-slate-600">
                     <a href="/privacy.html" className="hover:text-white">プライバシーポリシー</a>
-                    <a href="#" className="hover:text-white">特定商取引法に基づく表記</a>
+                    <a href="/tokusho.html" className="hover:text-white">特定商取引法に基づく表記</a>
                 </div>
             </div>
         </div>
