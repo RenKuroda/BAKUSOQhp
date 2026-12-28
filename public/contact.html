@@ -149,6 +149,7 @@
               <label class="inline-flex items-center gap-3 px-4 py-3 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800"><input type="radio" name="howHeard" value="ご紹介" class="accent-secondary" />ご紹介</label>
               <label class="inline-flex items-center gap-3 px-4 py-3 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800"><input type="radio" name="howHeard" value="展示会" class="accent-secondary" />展示会</label>
               <label class="inline-flex items-center gap-3 px-4 py-3 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800"><input type="radio" name="howHeard" value="LINE" class="accent-secondary" />LINE</label>
+              <label class="inline-flex items-center gap-3 px-4 py-3 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800"><input type="radio" name="howHeard" value="解体ナレッジ（記事）" class="accent-secondary" />解体ナレッジ（記事）</label>
               <label class="inline-flex items-center gap-3 px-4 py-3 rounded-md border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800"><input type="radio" name="howHeard" value="その他" class="accent-secondary" />その他</label>
             </div>
           </fieldset>
@@ -184,6 +185,7 @@
             </label>
             <textarea name="message" rows="5" class="w-full p-3.5 md:p-4 text-base bg-slate-50 text-slate-900 border border-slate-300 rounded-lg placeholder-slate-400 outline-none focus:ring-2 focus:ring-secondary focus:border-secondary" placeholder="できるだけ詳細にご記入ください。"></textarea>
           </div>
+          <p class="text-sm text-slate-700 leading-relaxed">ご入力いただいた個人情報は、お問い合わせ・資料請求・デモ依頼等への対応、当社サービスのご案内（お電話、SMS、メール、LINE等）などに利用します。詳しくは<a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">プライバシーポリシー</a>をご確認ください。</p>
           <button id="submitBtn" type="submit" class="w-full mt-4 bg-slate-900 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-700/50 transition">
             送信する
           </button>
@@ -236,6 +238,20 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeThanksModal(); });
       
       
+      // URLのUTMを送信内容に含める（付いているものだけ）
+      const utm = {};
+      const params = new URLSearchParams(window.location.search);
+      for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+        const value = params.get(key);
+        if (value) utm[key] = value.slice(0, 200);
+      }
+
+      // 解体ナレッジから来た場合は、知ったきっかけを最初から選んでおく（変更できる）
+      if (utm.utm_source === 'kaitai_knowledge') {
+        const option = form.querySelector('input[name="howHeard"][value="解体ナレッジ（記事）"]');
+        if (option) option.defaultChecked = true;
+      }
+
       // desired の選択を hidden の topic に同期
       document.getElementById('desiredWrap')?.addEventListener('change', (e) => {
         const target = e.target;
@@ -271,7 +287,8 @@
             howHeard: fd.get('howHeard') || '',
             currentIssue: fd.get('currentIssue') || '',
             desired: fd.get('desired') || '',
-            message: fd.get('message') || ''
+            message: fd.get('message') || '',
+            ...utm
           };
           const res = await fetch('https://formsubmit.co/ajax/support@genbaboxx.co.jp', {
             method: 'POST',
@@ -298,7 +315,8 @@
             '\n【現在の課題】', fd.get('currentIssue') || '',
             '\n【ご希望の内容】', fd.get('desired') || '',
             '\n【ご用件（同期）】', fd.get('topic') || '',
-            '\n\n【内容】\n', fd.get('message') || ''
+            '\n\n【内容】\n', fd.get('message') || '',
+            ...Object.entries(utm).map(([key, value]) => `\n【${key}】 ${value}`)
           ].join(' ');
           // Show thanks modal before opening mail app (we cannot detect completion)
           openThanksModal();

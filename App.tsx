@@ -3,6 +3,7 @@ import { DemoWidget } from './components/DemoWidget';
 import { Features } from './components/Features';
 import { Zap, Menu, ChevronRight, X, Mail, Phone, Building2, MapPin, MessageCircle } from 'lucide-react';
 import LightningStreak from './components/LightningStreak';
+import { contactHref } from './utils/contactHref';
 
 const LINE_OFFICIAL_URL = 'https://s.lmes.jp/landing-qr/2010915857-YplNUAiU?uLand=0tRxrL';
 
@@ -73,7 +74,7 @@ const App: React.FC = () => {
                 LINE
               </span>
             </a>
-            <a href="/contact.html" className="hidden md:flex bg-white text-background hover:bg-secondary hover:text-background text-sm font-black px-6 py-2.5 rounded-none skew-x-[-10deg] transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(0,240,255,0.6)] items-center gap-2 group">
+            <a href={contactHref()} className="hidden md:flex bg-white text-background hover:bg-secondary hover:text-background text-sm font-black px-6 py-2.5 rounded-none skew-x-[-10deg] transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(0,240,255,0.6)] items-center gap-2 group">
               <span className="skew-x-[10deg] inline-block">お問い合わせ</span>
               <ChevronRight size={16} className="skew-x-[10deg] group-hover:translate-x-1 transition-transform" />
             </a>
@@ -105,7 +106,7 @@ const App: React.FC = () => {
                 <MessageCircle size={20} />
                 LINE友だち追加
               </a>
-              <a href="/contact.html" onClick={() => setMobileMenuOpen(false)} className="w-full bg-secondary text-background font-black py-4 text-lg text-center">
+              <a href={contactHref()} onClick={() => setMobileMenuOpen(false)} className="w-full bg-secondary text-background font-black py-4 text-lg text-center">
                 お問い合わせ
               </a>
         </div>
@@ -251,10 +252,10 @@ const App: React.FC = () => {
                     今すぐ、あなたの会社も「一閃」のスピードを手に入れましょう。
                 </p>
                 <div className="flex flex-col sm:flex-row justify-center gap-6">
-                    <a href="/contact.html" className="bg-white hover:bg-slate-200 text-background font-black px-10 py-5 rounded-none skew-x-[-10deg] shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all">
+                    <a href={contactHref()} className="bg-white hover:bg-slate-200 text-background font-black px-10 py-5 rounded-none skew-x-[-10deg] shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all">
                         <span className="skew-x-[10deg]">トライアル (7日間)</span>
                     </a>
-                    <a href="/contact.html" className="bg-transparent border border-white/30 hover:border-white text-white font-bold px-10 py-5 rounded-none skew-x-[-10deg] hover:bg-white/5 transition-all">
+                    <a href={contactHref()} className="bg-transparent border border-white/30 hover:border-white text-white font-bold px-10 py-5 rounded-none skew-x-[-10deg] hover:bg-white/5 transition-all">
                         <span className="skew-x-[10deg]">資料をダウンロード</span>
                     </a>
                 </div>

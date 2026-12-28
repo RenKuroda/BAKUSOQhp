@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BuildingStructure, EstimateResult, MachineSpec, ExtendedInputState } from '../types';
 import { generateAiEstimate } from '../services/geminiService';
+import { contactHref } from '../utils/contactHref';
 import { Loader2, Calculator, ArrowRight, CheckCircle2, FileText, RefreshCw, Zap } from 'lucide-react';
 
 declare global {
@@ -471,7 +472,7 @@ export const DemoWidget: React.FC = () => {
         </div>
         <div className="mt-5 pt-4 border-t border-white/10 text-center">
             <p className="text-white text-lg md:text-2xl font-black tracking-wide mb-4 text-glow">こんな体験したくない？</p>
-            <a href="/contact.html" className="inline-flex items-center gap-2 px-6 py-2 bg-secondary/10 text-secondary border border-secondary/30 text-xs md:text-sm font-black rounded-full tracking-widest shadow-[0_0_12px_rgba(0,240,255,0.25)] hover:shadow-[0_0_18px_rgba(0,240,255,0.45)] transition-shadow">
+            <a href={contactHref()} className="inline-flex items-center gap-2 px-6 py-2 bg-secondary/10 text-secondary border border-secondary/30 text-xs md:text-sm font-black rounded-full tracking-widest shadow-[0_0_12px_rgba(0,240,255,0.25)] hover:shadow-[0_0_18px_rgba(0,240,255,0.45)] transition-shadow">
                 <CheckCircle2 size={12}/>
                 BAKUSOQに相談
             </a>
